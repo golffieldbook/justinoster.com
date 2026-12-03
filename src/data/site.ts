@@ -34,6 +34,7 @@ export const siteConfig = {
   location: 'Santa Fe, NM',
   personalEmail: 'justinoster12@gmail.com',
   gfbEmail: 'justin@golffieldbook.com',
+  web3formsKey: '63a8cb80-b012-4885-95e0-2388e64810af',
   portraitPhoto: '/images/justin-portrait.jpg',
   portraitCaption: 'Swilcan Bridge • St Andrews, Scotland',
   gfbBackdropPhoto: '/images/st-andrews-sunset.jpg',

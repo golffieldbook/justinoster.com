@@ -647,16 +647,17 @@ const currentYear = new Date().getFullYear();
           </div>
         </div>
 
-        <!-- Right Form Column (In-browser submission via FormSubmit — zero account required) -->
+        <!-- Right Form Column (In-browser submission via Web3Forms) -->
         <div class="md:col-span-7">
           <form
             id="inquiry-form"
+            data-web3forms-key={siteConfig.web3formsKey}
             data-personal-email={siteConfig.personalEmail}
             data-gfb-email={siteConfig.gfbEmail}
             class="rounded-xl border border-hairline bg-white p-6 shadow-xs sm:p-8"
           >
             <!-- Spam honeypot -->
-            <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+            <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" />
 
             <!-- Inquiry Topic Routing -->
             <fieldset>
@@ -768,7 +769,7 @@ const currentYear = new Date().getFullYear();
 
             <div class="mt-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <p id="form-helper" class="text-xs text-ink-muted">
-                Sent directly to {siteConfig.personalEmail}.
+                Tagged as Hiring / Career Opportunity &bull; straight to Justin&rsquo;s inbox.
               </p>
               <button
                 type="submit"
@@ -877,23 +878,24 @@ const currentYear = new Date().getFullYear();
   </div>
 
   <script>
-    // --- Contact Form (FormSubmit AJAX — zero account required) ---
+    // --- Contact Form (Web3Forms AJAX) ---
     const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
     const helperText = document.getElementById('form-helper');
     const statusBox = document.getElementById('form-status');
     const submitBtn = document.getElementById('form-submit-btn') as HTMLButtonElement | null;
     const radios = document.querySelectorAll<HTMLInputElement>('input[name="inquiry_type"]');
 
+    const web3formsKey = form?.dataset.web3formsKey || '';
     const personalEmail = form?.dataset.personalEmail || 'justinoster12@gmail.com';
     const gfbEmail = form?.dataset.gfbEmail || 'justin@golffieldbook.com';
 
-    function getTargetEmail(type: string) {
+    function getFallbackEmail(type: string) {
       return type === 'Golf Field Book Partnership' ? gfbEmail : personalEmail;
     }
 
     function updateRouting(type: string) {
       if (helperText) {
-        helperText.textContent = `Sent directly to ${getTargetEmail(type)}.`;
+        helperText.textContent = `Tagged as ${type} • straight to Justin’s inbox.`;
       }
     }
 
@@ -947,37 +949,38 @@ const currentYear = new Date().getFullYear();
         (document.getElementById('organization') as HTMLInputElement | null)?.value.trim() || '';
       const message =
         (document.getElementById('message') as HTMLTextAreaElement | null)?.value.trim() || '';
-      const honey =
-        (form.querySelector<HTMLInputElement>('input[name="_honey"]')?.value || '').trim();
+      const botcheck =
+        form.querySelector<HTMLInputElement>('input[name="botcheck"]')?.checked || false;
 
-      if (honey) return;
+      if (botcheck) return;
 
-      const targetEmail = getTargetEmail(selected);
       const originalBtnHtml = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
       statusBox?.classList.add('hidden');
 
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+        const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
           },
           body: JSON.stringify({
+            access_key: web3formsKey,
+            subject: `[justinoster.com] ${selected}${name ? ` — ${name}` : ''}`,
+            from_name: 'justinoster.com Portfolio',
+            replyto: email,
             name,
             email,
-            _replyto: email,
             organization: org || 'Not specified',
             inquiry_type: selected,
             message,
-            _subject: `[justinoster.com] ${selected}${name ? ` — ${name}` : ''}`,
-            _template: 'table',
           }),
         });
 
-        if (res.ok) {
+        const data = await res.json();
+        if (res.ok && data.success) {
           showStatus(
             'success',
             `Message sent! Thanks for reaching out — Justin will follow up at ${email}.`
@@ -985,12 +988,13 @@ const currentYear = new Date().getFullYear();
           form.reset();
           updateRouting('Hiring / Career Opportunity');
         } else {
-          throw new Error('Submission failed');
+          throw new Error(data.message || 'Submission failed');
         }
       } catch {
+        const fallback = getFallbackEmail(selected);
         showStatus(
           'error',
-          `Couldn’t send right now — please email ${targetEmail} directly using the address on the left.`
+          `Couldn’t send right now — please email ${fallback} directly using the address on the left.`
         );
       } finally {
         submitBtn.disabled = false;
