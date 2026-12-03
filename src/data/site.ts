@@ -25,10 +25,10 @@ export interface ExperienceItem {
 export const siteConfig = {
   name: 'Justin Oster',
   domain: 'justinoster.com',
-  title: 'Justin Oster — Web Project Manager, Golf Media & Product',
+  title: 'Justin Oster — Golf Media, Sports Media Production & Web Project Management',
   description:
     'Portfolio and resume of Justin Oster — Texas A&M Sport Management graduate, Web Project Manager at Impact Group Marketing, former TexAgs editor & producer, and founder of Golf Field Book.',
-  eyebrow: 'Golf Media • Web Project Management • Product',
+  eyebrow: 'Golf Media • Sports Media Production • Web Project Management',
   headline: 'Building digital products, websites, and stories in the golf world.',
   bio: 'Texas A&M Sport Management graduate and detail-driven Web Project Manager with a background in sports media at TexAgs and multi-project web delivery at Impact Group Marketing — now building Golf Field Book and writing Field Notes.',
   location: 'Santa Fe, NM',
