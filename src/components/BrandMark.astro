@@ -1,0 +1,32 @@
+---
+interface Props {
+  dark?: boolean;
+  compact?: boolean;
+}
+
+const { dark = false, compact = false } = Astro.props;
+---
+
+<a
+  href="#top"
+  class="group inline-flex items-center gap-3 focus:outline-none"
+  aria-label="Justin Oster Home"
+>
+  <span
+    class:list={[
+      'inline-flex items-center justify-center rounded-lg bg-pine font-serif font-semibold tracking-tight text-paper shadow-xs transition-transform duration-150 group-hover:-translate-y-0.5',
+      compact ? 'h-8 w-8 text-sm' : 'h-9 w-9 text-[15px]',
+    ]}
+  >
+    JO
+  </span>
+  <span
+    class:list={[
+      'font-serif font-semibold tracking-tight transition-colors',
+      compact ? 'text-base' : 'text-[1.125rem]',
+      dark ? 'text-paper' : 'text-ink',
+    ]}
+  >
+    Justin Oster
+  </span>
+</a>

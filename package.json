@@ -1,0 +1,16 @@
+{
+  "name": "justinoster-com",
+  "version": "1.0.0",
+  "description": "Personal portfolio and resume for Justin Oster — Golf Media, Marketing & Product.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
+  }
+}

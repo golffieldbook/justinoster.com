@@ -1,0 +1,855 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BrandMark from '../components/BrandMark.astro';
+import { siteConfig } from '../data/site';
+
+const currentYear = new Date().getFullYear();
+---
+
+<Layout>
+  <!-- Sticky Editorial Header -->
+  <header
+    id="top"
+    class="sticky top-0 z-40 border-b border-hairline/90 bg-paper/92 backdrop-blur-md"
+  >
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+      <BrandMark />
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-ink-muted md:flex">
+        <a href="#golf-field-book" class="transition-colors hover:text-ink">
+          Golf Field Book
+        </a>
+        <a href="#work" class="transition-colors hover:text-ink">
+          Selected Work
+        </a>
+        <a href="#experience" class="transition-colors hover:text-ink">
+          Experience
+        </a>
+        <a
+          href="#contact"
+          class="rounded-md bg-pine px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-pine-dark"
+        >
+          Get in Touch
+        </a>
+      </nav>
+
+      <!-- Mobile quick CTA -->
+      <a
+        href="#contact"
+        class="rounded-md bg-pine px-3.5 py-2 text-xs font-medium text-paper transition-colors hover:bg-pine-dark md:hidden"
+      >
+        Contact
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="mx-auto max-w-5xl px-6 pb-20 pt-16 md:pb-24 md:pt-22">
+      <div class="grid items-center gap-12 md:grid-cols-12">
+        <div class="md:col-span-7">
+          <div class="mb-5 flex items-center gap-2.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-brass"></span>
+            <span class="eyebrow text-ink-muted">{siteConfig.eyebrow}</span>
+          </div>
+
+          <h1 class="font-serif text-4xl font-semibold leading-[1.15] text-ink sm:text-[2.75rem]">
+            {siteConfig.headline}
+          </h1>
+
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-ink-muted sm:text-[1.0625rem]">
+            {siteConfig.bio}
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 rounded-md bg-pine px-5 py-2.5 text-sm font-medium text-paper shadow-xs transition-all hover:-translate-y-0.5 hover:bg-pine-dark"
+            >
+              Inquire or Connect
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href="#work"
+              class="inline-flex items-center gap-2 rounded-md border border-hairline bg-white px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink/30 hover:bg-mist/60"
+            >
+              Explore My Work
+            </a>
+          </div>
+
+          <!-- Quiet Social Row -->
+          <div class="mt-8 flex flex-wrap items-center gap-5 border-t border-hairline pt-6 text-xs font-medium text-ink-muted">
+            <a
+              href={siteConfig.socials.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 transition-colors hover:text-pine"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              href={siteConfig.socials.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 transition-colors hover:text-pine"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              @oster_justin
+            </a>
+            <a
+              href={siteConfig.socials.gfbSubstack}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 transition-colors hover:text-pine"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
+              </svg>
+              Field Notes
+            </a>
+            <a
+              href={siteConfig.socials.gfbApp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 transition-colors hover:text-gfb"
+            >
+              <span class="h-2 w-2 rounded-full bg-gfb"></span>
+              golffieldbook.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Portrait / Editorial Photo Card -->
+        <div class="md:col-span-5">
+          <div class="overflow-hidden rounded-xl border border-hairline bg-white p-3 shadow-xs">
+            <img
+              src={siteConfig.portraitPhoto}
+              alt="Justin Oster at St Andrews, Scotland"
+              class="aspect-[4/5] w-full rounded-lg object-cover"
+            />
+            <div class="mt-2.5 flex items-center justify-between px-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                {siteConfig.portraitCaption}
+              </span>
+              <span class="h-1.5 w-1.5 rounded-full bg-brass"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / Featured Venture: Golf Field Book (Sister-Brand Dark Band with St Andrews Sunset Backdrop) -->
+    <section
+      id="golf-field-book"
+      class="relative overflow-hidden border-y border-slate-card bg-slate-deep text-paper"
+    >
+      <img
+        src={siteConfig.gfbBackdropPhoto}
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-20 saturate-50"
+      />
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-deep/90 via-slate-deep/80 to-slate-deep/95"
+      ></div>
+      <div class="relative z-10 mx-auto max-w-5xl px-6 py-20 md:py-24">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p class="eyebrow text-brass-light">01 / Featured Venture</p>
+            <h2 class="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">
+              Golf Field Book
+            </h2>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              {siteConfig.golfFieldBook.tagline} Built as a two-part golf ecosystem: a fast,
+              no-bloat web app for real-world golf groups and a weekly Substack publication covering
+              the culture and craft of the game.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href={siteConfig.socials.gfbTwitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-white/30 hover:bg-white/10"
+            >
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              @golffieldbook
+            </a>
+            <button
+              type="button"
+              data-select-inquiry="gfb"
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-brass-light/40 bg-brass-light/10 px-3.5 py-2 text-xs font-medium text-brass-light transition-colors hover:bg-brass-light/20"
+            >
+              Partner on GFB &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          <!-- Card A: The Web App -->
+          <article class="flex flex-col justify-between rounded-xl border border-white/10 bg-slate-card/85 p-7">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-2 rounded-full bg-gfb/15 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-[#34D399]">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#34D399]"></span>
+                  Web Application
+                </span>
+                <span class="font-mono text-xs text-slate-400">golffieldbook.com</span>
+              </div>
+
+              <h3 class="mt-5 font-serif text-2xl font-semibold text-white">
+                Golf Field Book App
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                {siteConfig.golfFieldBook.appDescription}
+              </p>
+
+              <ul class="mt-5 space-y-2 text-xs text-slate-300">
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gfb"></span>
+                  Weekly matches, skins, closest-to-the-pin &amp; automated ledger settlements
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gfb"></span>
+                  Season-long league tracking &amp; digital golf passport
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gfb"></span>
+                  Personal field book for swing thoughts, yardages, and practice streaks
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-7 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
+              <a
+                href={siteConfig.socials.gfbApp}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-md bg-gfb px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gfb-dark"
+              >
+                Visit Golf Field Book
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card B: Field Notes Substack -->
+          <article class="flex flex-col justify-between rounded-xl border border-white/10 bg-slate-card/85 p-7">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-2 rounded-full bg-brass-light/15 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-brass-light">
+                  Substack Newsletter
+                </span>
+                <span class="font-mono text-xs text-slate-400">Weekly Digest</span>
+              </div>
+
+              <h3 class="mt-5 font-serif text-2xl font-semibold text-white">
+                Golf Field Book: Field Notes
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">
+                {siteConfig.golfFieldBook.substackDescription}
+              </p>
+
+              <div class="mt-5 divide-y divide-white/10 border-t border-white/10">
+                {siteConfig.golfFieldBook.featuredPosts.map((post) => (
+                  <a
+                    href={post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex items-center justify-between gap-4 py-3 text-sm transition-colors hover:text-[#34D399]"
+                  >
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                        {post.issue}
+                      </span>
+                      <span class="font-medium text-slate-100 group-hover:text-[#34D399]">
+                        {post.title}
+                      </span>
+                    </div>
+                    <span class="shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#34D399]">
+                      &rarr;
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div class="mt-5 border-t border-white/10 pt-5">
+              <a
+                href={siteConfig.socials.gfbSubstack}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-white/40 hover:bg-white/10"
+              >
+                Read &amp; Subscribe on Substack
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / Selected Work: TexAgs & Impact Group Marketing -->
+    <section id="work" class="mx-auto max-w-5xl px-6 py-20 md:py-24">
+      <p class="eyebrow text-brass">02 / Selected Work</p>
+      <h2 class="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+        Sports Media &amp; Web Projects
+      </h2>
+
+      <!-- TexAgs (Photo Galleries & Written Stories) -->
+      <div class="mt-12">
+        <div class="flex flex-col justify-between gap-3 border-b border-hairline pb-4 sm:flex-row sm:items-end">
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-ink">
+              TexAgs
+            </h3>
+            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-muted">
+              {siteConfig.texAgsSummary}
+            </p>
+          </div>
+          <span class="eyebrow shrink-0 text-pine">Stories &amp; Photography</span>
+        </div>
+
+        <div class="mt-7 grid gap-8 md:grid-cols-2">
+          <!-- Written Stories -->
+          <div class="rounded-xl border border-hairline bg-white p-6">
+            <div class="flex items-center justify-between border-b border-hairline pb-3">
+              <h4 class="font-serif text-lg font-semibold text-ink">Written Stories</h4>
+              <span class="eyebrow text-brass">Editorial</span>
+            </div>
+            <ul class="mt-2 divide-y divide-hairline/80">
+              {siteConfig.texAgsStories.map((item) => (
+                <li>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex items-start justify-between gap-4 py-3.5 transition-colors"
+                  >
+                    <div>
+                      <span class="font-mono text-[10px] uppercase tracking-wider text-pine">
+                        {item.sport}
+                      </span>
+                      <p class="mt-0.5 text-sm font-medium leading-snug text-ink group-hover:text-pine">
+                        {item.title}
+                      </p>
+                    </div>
+                    <span class="mt-1 shrink-0 text-xs text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-pine">
+                      &rarr;
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Photo Galleries -->
+          <div class="rounded-xl border border-hairline bg-white p-6">
+            <div class="flex items-center justify-between border-b border-hairline pb-3">
+              <h4 class="font-serif text-lg font-semibold text-ink">Photo Galleries</h4>
+              <span class="eyebrow text-brass">Photography</span>
+            </div>
+            <ul class="mt-2 divide-y divide-hairline/80">
+              {siteConfig.texAgsGalleries.map((item) => (
+                <li>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex items-start justify-between gap-4 py-3.5 transition-colors"
+                  >
+                    <div>
+                      <span class="font-mono text-[10px] uppercase tracking-wider text-pine">
+                        {item.sport}
+                      </span>
+                      <p class="mt-0.5 text-sm font-medium leading-snug text-ink group-hover:text-pine">
+                        {item.title}
+                      </p>
+                    </div>
+                    <span class="mt-1 shrink-0 text-xs text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-pine">
+                      &rarr;
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Impact Group Marketing (Visual showcase only — intentionally no outbound backlinks) -->
+      <div class="mt-16">
+        <div class="flex flex-col justify-between gap-3 border-b border-hairline pb-4 sm:flex-row sm:items-end">
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-ink">
+              Impact Group Marketing
+            </h3>
+            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-muted">
+              {siteConfig.igmSummary}
+            </p>
+          </div>
+          <span class="eyebrow shrink-0 text-pine">Selected Builds</span>
+        </div>
+
+        <div class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {siteConfig.igmProjects.map((project) => (
+            <article class="flex flex-col overflow-hidden rounded-xl border border-hairline bg-white shadow-2xs">
+              <!-- Browser-framed Desktop Screenshot -->
+              <div class="border-b border-hairline bg-mist/70">
+                <div class="flex items-center gap-1.5 border-b border-hairline/80 px-3 py-2">
+                  <span class="h-2 w-2 rounded-full bg-hairline"></span>
+                  <span class="h-2 w-2 rounded-full bg-hairline"></span>
+                  <span class="h-2 w-2 rounded-full bg-hairline"></span>
+                  <span class="ml-2 truncate font-mono text-[10px] text-ink-muted">
+                    {project.title}
+                  </span>
+                </div>
+                <img
+                  src={project.screenshot}
+                  alt={`${project.title} website design preview`}
+                  loading="lazy"
+                  class="aspect-[16/10] w-full object-cover object-top"
+                />
+              </div>
+
+              <div class="flex flex-1 flex-col p-5">
+                <span class="eyebrow text-pine">{project.category}</span>
+                <h4 class="mt-1.5 font-serif text-lg font-semibold text-ink">
+                  {project.title}
+                </h4>
+                <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                  {project.description}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Experience & Resume -->
+    <section id="experience" class="border-y border-hairline bg-mist/60">
+      <div class="mx-auto max-w-5xl px-6 py-20 md:py-24">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="eyebrow text-brass">03 / Experience &amp; Resume</p>
+            <h2 class="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+              Background
+            </h2>
+          </div>
+          <span class="font-mono text-xs text-ink-muted">{siteConfig.location}</span>
+        </div>
+
+        <div class="mt-10 space-y-6">
+          {siteConfig.experience.map((item) => (
+            <article class="rounded-xl border border-hairline bg-white p-6 sm:p-7">
+              <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+                <div>
+                  <h3 class="font-serif text-xl font-semibold text-ink">
+                    {item.role}
+                  </h3>
+                  <p class="mt-0.5 text-sm font-medium text-pine">
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hover:underline"
+                      >
+                        {item.organization}
+                      </a>
+                    ) : (
+                      item.organization
+                    )}
+                    <span class="font-normal text-ink-muted"> &middot; {item.location}</span>
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-ink-muted">{item.period}</span>
+              </div>
+
+              <p class="mt-3 text-sm leading-relaxed text-ink-muted">{item.summary}</p>
+
+              <ul class="mt-4 space-y-1.5 text-sm text-ink-muted">
+                {item.highlights.map((bullet) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brass"></span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <!-- Education + Capabilities -->
+        <div class="mt-8 grid gap-6 md:grid-cols-12">
+          <div class="rounded-xl border border-hairline bg-white p-6 md:col-span-5">
+            <p class="eyebrow text-brass">Education</p>
+            <h3 class="mt-2 font-serif text-lg font-semibold text-ink">
+              {siteConfig.education.school}
+            </h3>
+            <p class="mt-1 text-sm font-medium text-pine">
+              {siteConfig.education.degree}
+            </p>
+            <p class="mt-1 font-mono text-xs text-ink-muted">
+              {siteConfig.education.period}
+            </p>
+            <p class="mt-2 text-xs text-ink-muted">
+              {siteConfig.education.details}
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-hairline bg-white p-6 md:col-span-7">
+            <p class="eyebrow text-brass">Core Capabilities</p>
+            <div class="mt-3.5 flex flex-wrap gap-2">
+              {siteConfig.capabilities.map((skill) => (
+                <span class="rounded-md border border-hairline bg-paper px-3 py-1.5 text-xs font-medium text-ink">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Contact & Inquiries (Zero third-party service — smart mailto routing + copy email) -->
+    <section id="contact" class="mx-auto max-w-5xl px-6 py-20 md:py-24">
+      <div class="grid gap-12 md:grid-cols-12">
+        <!-- Left Info Column -->
+        <div class="md:col-span-5">
+          <p class="eyebrow text-brass">04 / Contact</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+            Let&rsquo;s Talk
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-ink-muted">
+            Whether you&rsquo;re a hiring manager looking for someone who lives and breathes golf
+            media and web project delivery, or you&rsquo;re interested in collaborating on{' '}
+            <strong class="font-medium text-ink">Golf Field Book</strong>, reach out anytime.
+          </p>
+
+          <div class="mt-8 space-y-5 border-t border-hairline pt-6 text-sm">
+            <div>
+              <p class="eyebrow text-ink-muted">Career &amp; Hiring Inquiries</p>
+              <div class="mt-1.5 flex items-center gap-3">
+                <a
+                  href={`mailto:${siteConfig.personalEmail}`}
+                  class="font-medium text-pine hover:underline"
+                >
+                  {siteConfig.personalEmail}
+                </a>
+                <button
+                  type="button"
+                  data-copy-email={siteConfig.personalEmail}
+                  class="cursor-pointer rounded border border-hairline bg-white px-2 py-0.5 font-mono text-[10px] text-ink-muted transition-colors hover:border-pine hover:text-pine"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p class="eyebrow text-ink-muted">Golf Field Book Partnerships</p>
+              <div class="mt-1.5 flex items-center gap-3">
+                <a
+                  href={`mailto:${siteConfig.gfbEmail}`}
+                  class="font-medium text-gfb hover:underline"
+                >
+                  {siteConfig.gfbEmail}
+                </a>
+                <button
+                  type="button"
+                  data-copy-email={siteConfig.gfbEmail}
+                  class="cursor-pointer rounded border border-hairline bg-white px-2 py-0.5 font-mono text-[10px] text-ink-muted transition-colors hover:border-gfb hover:text-gfb"
+                >
+                  Copy
+                </button>
+              </div>
+              <p class="mt-1 text-xs text-ink-muted">
+                Or explore the platform directly at{' '}
+                <a
+                  href={siteConfig.socials.gfbApp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium text-gfb hover:underline"
+                >
+                  golffieldbook.com
+                </a>
+                .
+              </p>
+            </div>
+
+            <div class="pt-1">
+              <p class="eyebrow text-ink-muted">Elsewhere</p>
+              <div class="mt-2 flex flex-wrap gap-4 text-xs font-medium text-ink">
+                <a
+                  href={siteConfig.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-pine"
+                >
+                  LinkedIn &rarr;
+                </a>
+                <a
+                  href={siteConfig.socials.twitter}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-pine"
+                >
+                  @oster_justin &rarr;
+                </a>
+                <a
+                  href={siteConfig.socials.gfbTwitter}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-pine"
+                >
+                  @golffieldbook &rarr;
+                </a>
+                <a
+                  href={siteConfig.socials.gfbSubstack}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-pine"
+                >
+                  Substack &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Form Column (Composes pre-addressed email directly — zero third-party services) -->
+        <div class="md:col-span-7">
+          <form
+            id="inquiry-form"
+            data-personal-email={siteConfig.personalEmail}
+            data-gfb-email={siteConfig.gfbEmail}
+            class="rounded-xl border border-hairline bg-white p-6 shadow-xs sm:p-8"
+          >
+            <!-- Inquiry Topic Routing -->
+            <fieldset>
+              <legend class="eyebrow text-ink-muted">Inquiry Type</legend>
+              <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <label class="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="inquiry_type"
+                    value="Hiring / Career Opportunity"
+                    class="peer sr-only"
+                    checked
+                  />
+                  <span class="flex items-center justify-center rounded-md border border-hairline bg-paper px-3 py-2.5 text-center text-xs font-medium text-ink-muted transition-all peer-checked:border-pine peer-checked:bg-pine/5 peer-checked:text-pine">
+                    Hiring / Career
+                  </span>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="inquiry_type"
+                    value="Golf Field Book Partnership"
+                    id="inquiry-gfb"
+                    class="peer sr-only"
+                  />
+                  <span class="flex items-center justify-center rounded-md border border-hairline bg-paper px-3 py-2.5 text-center text-xs font-medium text-ink-muted transition-all peer-checked:border-gfb peer-checked:bg-gfb/5 peer-checked:text-gfb">
+                    GFB Partnership
+                  </span>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="inquiry_type"
+                    value="General Inquiry"
+                    class="peer sr-only"
+                  />
+                  <span class="flex items-center justify-center rounded-md border border-hairline bg-paper px-3 py-2.5 text-center text-xs font-medium text-ink-muted transition-all peer-checked:border-pine peer-checked:bg-pine/5 peer-checked:text-pine">
+                    General Hello
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="name" class="block text-xs font-medium text-ink">
+                  Your Name
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Jane Doe"
+                  class="mt-1.5 w-full rounded-md border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-pine focus:bg-white focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="organization" class="block text-xs font-medium text-ink">
+                  Company / Organization <span class="text-ink-muted">(optional)</span>
+                </label>
+                <input
+                  id="organization"
+                  name="organization"
+                  type="text"
+                  placeholder="Golf brand, media outlet, or team"
+                  class="mt-1.5 w-full rounded-md border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-pine focus:bg-white focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label for="message" class="block text-xs font-medium text-ink">
+                Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                placeholder="Tell me a bit about the role, project, or partnership idea..."
+                class="mt-1.5 w-full rounded-md border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-pine focus:bg-white focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="mt-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <p id="form-helper" class="text-xs text-ink-muted">
+                Opens your email app addressed to {siteConfig.personalEmail}.
+              </p>
+              <button
+                type="submit"
+                class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-pine px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-pine-dark"
+              >
+                Compose Email
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Dark Footer (Sister rhythm to Golf Field Book) -->
+  <footer class="border-t border-slate-card bg-slate-deep text-slate-300">
+    <div class="mx-auto flex max-w-5xl flex-col justify-between gap-6 px-6 py-10 sm:flex-row sm:items-center">
+      <div class="flex flex-col gap-2">
+        <BrandMark dark compact />
+        <p class="font-mono text-[11px] text-slate-400">
+          {siteConfig.domain} &bull; &copy; {currentYear} {siteConfig.name}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-300">
+        <a href={siteConfig.socials.gfbApp} target="_blank" rel="noopener noreferrer" class="hover:text-white">
+          Golf Field Book
+        </a>
+        <a href={siteConfig.socials.gfbSubstack} target="_blank" rel="noopener noreferrer" class="hover:text-white">
+          Field Notes
+        </a>
+        <a href={siteConfig.socials.gfbTwitter} target="_blank" rel="noopener noreferrer" class="hover:text-white">
+          @golffieldbook
+        </a>
+        <a href={siteConfig.socials.twitter} target="_blank" rel="noopener noreferrer" class="hover:text-white">
+          @oster_justin
+        </a>
+        <a href={siteConfig.socials.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-white">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
+    const helperText = document.getElementById('form-helper');
+    const radios = document.querySelectorAll<HTMLInputElement>('input[name="inquiry_type"]');
+
+    const personalEmail = form?.dataset.personalEmail || 'justinoster12@gmail.com';
+    const gfbEmail = form?.dataset.gfbEmail || 'justin@golffieldbook.com';
+
+    function getTargetEmail(type: string) {
+      return type === 'Golf Field Book Partnership' ? gfbEmail : personalEmail;
+    }
+
+    function updateRouting(type: string) {
+      if (helperText) {
+        helperText.textContent = `Opens your email app addressed to ${getTargetEmail(type)}.`;
+      }
+    }
+
+    radios.forEach((radio) => {
+      radio.addEventListener('change', () => {
+        if (radio.checked) updateRouting(radio.value);
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-select-inquiry="gfb"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const gfbRadio = document.getElementById('inquiry-gfb') as HTMLInputElement | null;
+        if (gfbRadio) {
+          gfbRadio.checked = true;
+          updateRouting(gfbRadio.value);
+        }
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const selected =
+        document.querySelector<HTMLInputElement>('input[name="inquiry_type"]:checked')?.value ||
+        'General Inquiry';
+      const name = (document.getElementById('name') as HTMLInputElement | null)?.value.trim() || '';
+      const org =
+        (document.getElementById('organization') as HTMLInputElement | null)?.value.trim() || '';
+      const message =
+        (document.getElementById('message') as HTMLTextAreaElement | null)?.value.trim() || '';
+
+      const to = getTargetEmail(selected);
+      const subject = `[justinoster.com] ${selected}${name ? ` — ${name}` : ''}`;
+      const bodyLines = [
+        `Name: ${name}`,
+        org ? `Organization: ${org}` : null,
+        `Topic: ${selected}`,
+        '',
+        message,
+      ].filter((line) => line !== null);
+
+      const mailtoUrl = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+
+      window.location.href = mailtoUrl;
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const email = btn.dataset.copyEmail;
+        if (!email) return;
+        try {
+          await navigator.clipboard.writeText(email);
+          const original = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => {
+            btn.textContent = original || 'Copy';
+          }, 1800);
+        } catch {
+          // Fallback ignored
+        }
+      });
+    });
+  </script>
+</Layout>
