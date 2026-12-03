@@ -402,35 +402,53 @@ const currentYear = new Date().getFullYear();
         </div>
 
         <div class="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {siteConfig.igmProjects.map((project) => (
-            <article class="flex flex-col overflow-hidden rounded-xl border border-hairline bg-white shadow-2xs">
-              <!-- Browser-framed Desktop Screenshot -->
-              <div class="border-b border-hairline bg-mist/70">
-                <div class="flex items-center gap-1.5 border-b border-hairline/80 px-3 py-2">
-                  <span class="h-2 w-2 rounded-full bg-hairline"></span>
-                  <span class="h-2 w-2 rounded-full bg-hairline"></span>
-                  <span class="h-2 w-2 rounded-full bg-hairline"></span>
-                  <span class="ml-2 truncate font-mono text-[10px] text-ink-muted">
-                    {project.title}
-                  </span>
+          {siteConfig.igmProjects.map((project, idx) => (
+            <article class="group flex flex-col overflow-hidden rounded-xl border border-hairline bg-white shadow-2xs transition-all hover:-translate-y-0.5 hover:border-pine/40 hover:shadow-sm">
+              <button
+                type="button"
+                data-lightbox-index={idx}
+                data-lightbox-title={project.title}
+                data-lightbox-category={project.category}
+                data-lightbox-description={project.description}
+                data-lightbox-src={project.screenshot}
+                class="flex flex-1 cursor-pointer flex-col text-left focus:outline-none"
+                aria-label={`Inspect ${project.title} full-size website preview`}
+              >
+                <!-- Browser-framed Desktop Screenshot -->
+                <div class="w-full border-b border-hairline bg-mist/70">
+                  <div class="flex items-center justify-between gap-2 border-b border-hairline/80 px-3 py-2">
+                    <div class="flex min-w-0 items-center gap-1.5">
+                      <span class="h-2 w-2 shrink-0 rounded-full bg-hairline"></span>
+                      <span class="h-2 w-2 shrink-0 rounded-full bg-hairline"></span>
+                      <span class="h-2 w-2 shrink-0 rounded-full bg-hairline"></span>
+                      <span class="ml-1.5 truncate font-mono text-[10px] text-ink-muted">
+                        {project.title}
+                      </span>
+                    </div>
+                    <span class="shrink-0 font-mono text-[10px] text-pine opacity-75 transition-opacity group-hover:opacity-100">
+                      Zoom &#8599;
+                    </span>
+                  </div>
+                  <div class="overflow-hidden">
+                    <img
+                      src={project.screenshot}
+                      alt={`${project.title} website design preview`}
+                      loading="lazy"
+                      class="aspect-[16/10] w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </div>
                 </div>
-                <img
-                  src={project.screenshot}
-                  alt={`${project.title} website design preview`}
-                  loading="lazy"
-                  class="aspect-[16/10] w-full object-cover object-top"
-                />
-              </div>
 
-              <div class="flex flex-1 flex-col p-5">
-                <span class="eyebrow text-pine">{project.category}</span>
-                <h4 class="mt-1.5 font-serif text-lg font-semibold text-ink">
-                  {project.title}
-                </h4>
-                <p class="mt-2 text-xs leading-relaxed text-ink-muted">
-                  {project.description}
-                </p>
-              </div>
+                <div class="flex flex-1 flex-col p-5">
+                  <span class="eyebrow text-pine">{project.category}</span>
+                  <h4 class="mt-1.5 font-serif text-lg font-semibold text-ink group-hover:text-pine">
+                    {project.title}
+                  </h4>
+                  <p class="mt-2 text-xs leading-relaxed text-ink-muted">
+                    {project.description}
+                  </p>
+                </div>
+              </button>
             </article>
           ))}
         </div>
@@ -629,7 +647,7 @@ const currentYear = new Date().getFullYear();
           </div>
         </div>
 
-        <!-- Right Form Column (Composes pre-addressed email directly — zero third-party services) -->
+        <!-- Right Form Column (In-browser submission via FormSubmit — zero account required) -->
         <div class="md:col-span-7">
           <form
             id="inquiry-form"
@@ -637,6 +655,9 @@ const currentYear = new Date().getFullYear();
             data-gfb-email={siteConfig.gfbEmail}
             class="rounded-xl border border-hairline bg-white p-6 shadow-xs sm:p-8"
           >
+            <!-- Spam honeypot -->
+            <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+
             <!-- Inquiry Topic Routing -->
             <fieldset>
               <legend class="eyebrow text-ink-muted">Inquiry Type</legend>
@@ -697,17 +718,31 @@ const currentYear = new Date().getFullYear();
               </div>
 
               <div>
-                <label for="organization" class="block text-xs font-medium text-ink">
-                  Company / Organization <span class="text-ink-muted">(optional)</span>
+                <label for="email" class="block text-xs font-medium text-ink">
+                  Email Address
                 </label>
                 <input
-                  id="organization"
-                  name="organization"
-                  type="text"
-                  placeholder="Golf brand, media outlet, or team"
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="jane@company.com"
                   class="mt-1.5 w-full rounded-md border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-pine focus:bg-white focus:outline-none"
                 />
               </div>
+            </div>
+
+            <div class="mt-4">
+              <label for="organization" class="block text-xs font-medium text-ink">
+                Company / Organization <span class="text-ink-muted">(optional)</span>
+              </label>
+              <input
+                id="organization"
+                name="organization"
+                type="text"
+                placeholder="Golf brand, media outlet, or team"
+                class="mt-1.5 w-full rounded-md border border-hairline bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 focus:border-pine focus:bg-white focus:outline-none"
+              />
             </div>
 
             <div class="mt-4">
@@ -724,15 +759,23 @@ const currentYear = new Date().getFullYear();
               ></textarea>
             </div>
 
+            <div
+              id="form-status"
+              role="status"
+              aria-live="polite"
+              class="mt-4 hidden rounded-md border px-3.5 py-2.5 text-xs font-medium"
+            ></div>
+
             <div class="mt-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <p id="form-helper" class="text-xs text-ink-muted">
-                Opens your email app addressed to {siteConfig.personalEmail}.
+                Sent directly to {siteConfig.personalEmail}.
               </p>
               <button
                 type="submit"
-                class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-pine px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-pine-dark"
+                id="form-submit-btn"
+                class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md bg-pine px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-pine-dark disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Compose Email
+                Send Message
                 <span aria-hidden="true">&rarr;</span>
               </button>
             </div>
@@ -772,9 +815,73 @@ const currentYear = new Date().getFullYear();
     </div>
   </footer>
 
+  <!-- Lightbox Modal for Impact Group Marketing Website Previews -->
+  <div
+    id="igm-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-deep/85 p-4 backdrop-blur-xs sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-white/15 bg-white shadow-2xl">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between gap-4 border-b border-hairline bg-paper px-5 py-3.5">
+        <div class="min-w-0">
+          <span id="lightbox-category" class="eyebrow text-pine"></span>
+          <h3 id="lightbox-title" class="truncate font-serif text-lg font-semibold text-ink"></h3>
+        </div>
+        <div class="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            id="lightbox-prev"
+            class="cursor-pointer rounded-md border border-hairline bg-white px-2.5 py-1.5 font-mono text-xs text-ink transition-colors hover:border-pine hover:text-pine"
+            aria-label="Previous project"
+          >
+            &larr;
+          </button>
+          <button
+            type="button"
+            id="lightbox-next"
+            class="cursor-pointer rounded-md border border-hairline bg-white px-2.5 py-1.5 font-mono text-xs text-ink transition-colors hover:border-pine hover:text-pine"
+            aria-label="Next project"
+          >
+            &rarr;
+          </button>
+          <button
+            type="button"
+            id="lightbox-close"
+            class="ml-1 cursor-pointer rounded-md border border-hairline bg-white px-3 py-1.5 font-mono text-xs text-ink transition-colors hover:border-ink hover:bg-mist"
+            aria-label="Close preview"
+          >
+            Close &times;
+          </button>
+        </div>
+      </div>
+
+      <!-- Full Screenshot -->
+      <div class="overflow-y-auto bg-mist/60 p-3 sm:p-5">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="mx-auto w-full rounded-lg border border-hairline bg-white shadow-xs"
+        />
+      </div>
+
+      <!-- Description Footer -->
+      <div class="flex flex-col justify-between gap-2 border-t border-hairline bg-paper px-5 py-3.5 sm:flex-row sm:items-center">
+        <p id="lightbox-desc" class="text-xs leading-relaxed text-ink-muted"></p>
+        <span id="lightbox-counter" class="shrink-0 font-mono text-[11px] text-ink-muted"></span>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // --- Contact Form (FormSubmit AJAX — zero account required) ---
     const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
     const helperText = document.getElementById('form-helper');
+    const statusBox = document.getElementById('form-status');
+    const submitBtn = document.getElementById('form-submit-btn') as HTMLButtonElement | null;
     const radios = document.querySelectorAll<HTMLInputElement>('input[name="inquiry_type"]');
 
     const personalEmail = form?.dataset.personalEmail || 'justinoster12@gmail.com';
@@ -786,7 +893,7 @@ const currentYear = new Date().getFullYear();
 
     function updateRouting(type: string) {
       if (helperText) {
-        helperText.textContent = `Opens your email app addressed to ${getTargetEmail(type)}.`;
+        helperText.textContent = `Sent directly to ${getTargetEmail(type)}.`;
       }
     }
 
@@ -807,34 +914,91 @@ const currentYear = new Date().getFullYear();
       });
     });
 
-    form?.addEventListener('submit', (e) => {
+    function showStatus(kind: 'success' | 'error', text: string) {
+      if (!statusBox) return;
+      statusBox.textContent = text;
+      statusBox.classList.remove(
+        'hidden',
+        'border-gfb/40',
+        'bg-gfb/10',
+        'text-pine-dark',
+        'border-red-300',
+        'bg-red-50',
+        'text-red-800'
+      );
+      if (kind === 'success') {
+        statusBox.classList.add('border-gfb/40', 'bg-gfb/10', 'text-pine-dark');
+      } else {
+        statusBox.classList.add('border-red-300', 'bg-red-50', 'text-red-800');
+      }
+    }
+
+    form?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!form || !submitBtn) return;
+
       const selected =
         document.querySelector<HTMLInputElement>('input[name="inquiry_type"]:checked')?.value ||
         'General Inquiry';
       const name = (document.getElementById('name') as HTMLInputElement | null)?.value.trim() || '';
+      const email =
+        (document.getElementById('email') as HTMLInputElement | null)?.value.trim() || '';
       const org =
         (document.getElementById('organization') as HTMLInputElement | null)?.value.trim() || '';
       const message =
         (document.getElementById('message') as HTMLTextAreaElement | null)?.value.trim() || '';
+      const honey =
+        (form.querySelector<HTMLInputElement>('input[name="_honey"]')?.value || '').trim();
 
-      const to = getTargetEmail(selected);
-      const subject = `[justinoster.com] ${selected}${name ? ` — ${name}` : ''}`;
-      const bodyLines = [
-        `Name: ${name}`,
-        org ? `Organization: ${org}` : null,
-        `Topic: ${selected}`,
-        '',
-        message,
-      ].filter((line) => line !== null);
+      if (honey) return;
 
-      const mailtoUrl = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(
-        subject
-      )}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+      const targetEmail = getTargetEmail(selected);
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusBox?.classList.add('hidden');
 
-      window.location.href = mailtoUrl;
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            _replyto: email,
+            organization: org || 'Not specified',
+            inquiry_type: selected,
+            message,
+            _subject: `[justinoster.com] ${selected}${name ? ` — ${name}` : ''}`,
+            _template: 'table',
+          }),
+        });
+
+        if (res.ok) {
+          showStatus(
+            'success',
+            `Message sent! Thanks for reaching out — Justin will follow up at ${email}.`
+          );
+          form.reset();
+          updateRouting('Hiring / Career Opportunity');
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch {
+        showStatus(
+          'error',
+          `Couldn’t send right now — please email ${targetEmail} directly using the address on the left.`
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
     });
 
+    // --- Copy Email Buttons ---
     document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const email = btn.dataset.copyEmail;
@@ -850,6 +1014,71 @@ const currentYear = new Date().getFullYear();
           // Fallback ignored
         }
       });
+    });
+
+    // --- Impact Group Marketing Lightbox ---
+    const triggers = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-lightbox-index]')
+    );
+    const lightbox = document.getElementById('igm-lightbox');
+    const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+    const lbTitle = document.getElementById('lightbox-title');
+    const lbCat = document.getElementById('lightbox-category');
+    const lbDesc = document.getElementById('lightbox-desc');
+    const lbCounter = document.getElementById('lightbox-counter');
+    const lbClose = document.getElementById('lightbox-close');
+    const lbPrev = document.getElementById('lightbox-prev');
+    const lbNext = document.getElementById('lightbox-next');
+
+    let currentIdx = 0;
+
+    function renderLightbox(index: number) {
+      const btn = triggers[index];
+      if (!btn || !lbImg || !lbTitle || !lbCat || !lbDesc || !lbCounter) return;
+      currentIdx = index;
+      lbImg.src = btn.dataset.lightboxSrc || '';
+      lbImg.alt = `${btn.dataset.lightboxTitle || 'Website'} full-size preview`;
+      lbTitle.textContent = btn.dataset.lightboxTitle || '';
+      lbCat.textContent = btn.dataset.lightboxCategory || '';
+      lbDesc.textContent = btn.dataset.lightboxDescription || '';
+      lbCounter.textContent = `${index + 1} / ${triggers.length}`;
+    }
+
+    function openLightbox(index: number) {
+      renderLightbox(index);
+      lightbox?.classList.remove('hidden');
+      lightbox?.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox?.classList.add('hidden');
+      lightbox?.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => openLightbox(idx));
+    });
+
+    lbClose?.addEventListener('click', closeLightbox);
+    lbPrev?.addEventListener('click', () =>
+      renderLightbox((currentIdx - 1 + triggers.length) % triggers.length)
+    );
+    lbNext?.addEventListener('click', () =>
+      renderLightbox((currentIdx + 1) % triggers.length)
+    );
+
+    lightbox?.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox || lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft')
+        renderLightbox((currentIdx - 1 + triggers.length) % triggers.length);
+      if (e.key === 'ArrowRight') renderLightbox((currentIdx + 1) % triggers.length);
     });
   </script>
 </Layout>
