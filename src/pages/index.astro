@@ -262,7 +262,11 @@ const currentYear = new Date().getFullYear();
                 {siteConfig.golfFieldBook.substackDescription}
               </p>
 
-              <div class="mt-5 divide-y divide-white/10 border-t border-white/10">
+              <div
+                id="substack-feed-list"
+                data-feed-url={`${siteConfig.socials.gfbSubstack}/feed`}
+                class="mt-5 divide-y divide-white/10 border-t border-white/10"
+              >
                 {siteConfig.golfFieldBook.featuredPosts.map((post) => (
                   <a
                     href={post.url}
@@ -1087,5 +1091,88 @@ const currentYear = new Date().getFullYear();
         renderLightbox((currentIdx - 1 + triggers.length) % triggers.length);
       if (e.key === 'ArrowRight') renderLightbox((currentIdx + 1) % triggers.length);
     });
+
+    // --- Live Substack RSS Auto-Sync (with static HTML fallback) ---
+    (async () => {
+      const container = document.getElementById('substack-feed-list');
+      const feedUrl = container?.dataset.feedUrl;
+      if (!container || !feedUrl) return;
+
+      try {
+        const res = await fetch(
+          `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`,
+          { headers: { Accept: 'application/json' } }
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data?.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) return;
+
+        const latest = data.items.slice(0, 4);
+        const frag = document.createDocumentFragment();
+
+        for (const item of latest) {
+          const rawLink = typeof item.link === 'string' ? item.link.trim() : '';
+          const rawTitle = typeof item.title === 'string' ? item.title.trim() : '';
+          if (!rawLink.startsWith('https://') || !rawTitle) continue;
+
+          // Parse optional "Field Notes #3 - Title" or "Survey #1: Title" prefix
+          let label = '';
+          let displayTitle = rawTitle;
+          const prefixMatch = rawTitle.match(/^((?:Field Notes|Survey)\s*#\d+)\s*[-–—:]\s*(.+)$/i);
+          if (prefixMatch) {
+            label = prefixMatch[1];
+            displayTitle = prefixMatch[2];
+          }
+
+          let dateStr = '';
+          if (item.pubDate) {
+            const parsed = new Date(String(item.pubDate).replace(' ', 'T') + 'Z');
+            if (!Number.isNaN(parsed.getTime())) {
+              dateStr = parsed.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+              });
+            }
+          }
+
+          const eyebrowText = [label, dateStr].filter(Boolean).join(' • ') || 'Field Notes';
+
+          const a = document.createElement('a');
+          a.href = rawLink;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className =
+            'group flex items-center justify-between gap-4 py-3 text-sm transition-colors hover:text-[#34D399]';
+
+          const left = document.createElement('div');
+          const meta = document.createElement('span');
+          meta.className = 'block font-mono text-[10px] uppercase tracking-wider text-slate-400';
+          meta.textContent = eyebrowText;
+
+          const titleEl = document.createElement('span');
+          titleEl.className = 'font-medium text-slate-100 group-hover:text-[#34D399]';
+          titleEl.textContent = displayTitle;
+
+          left.appendChild(meta);
+          left.appendChild(titleEl);
+
+          const arrow = document.createElement('span');
+          arrow.className =
+            'shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[#34D399]';
+          arrow.textContent = '→';
+
+          a.appendChild(left);
+          a.appendChild(arrow);
+          frag.appendChild(a);
+        }
+
+        if (frag.childNodes.length > 0) {
+          container.replaceChildren(frag);
+        }
+      } catch {
+        // Silently keep static fallback posts if feed is unreachable
+      }
+    })();
   </script>
 </Layout>
