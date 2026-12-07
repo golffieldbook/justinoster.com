@@ -49,6 +49,30 @@ const {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={`https://${siteConfig.domain}/images/og-card.png`} />
 
+    <!-- Person Structured Data (JSON-LD) for Google Search -->
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: siteConfig.name,
+        url: `https://${siteConfig.domain}/`,
+        image: `https://${siteConfig.domain}${siteConfig.portraitPhoto}`,
+        jobTitle: 'Founder & Editor at Golf Field Book | Web Project Manager',
+        alumniOf: {
+          '@type': 'CollegeOrUniversity',
+          name: 'Texas A&M University',
+        },
+        sameAs: [
+          siteConfig.socials.linkedin,
+          siteConfig.socials.twitter,
+          siteConfig.socials.gfbApp,
+          siteConfig.socials.gfbSubstack,
+        ],
+      })}
+    />
+
     <!-- Typography shared with Golf Field Book: Bitter, Inter, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
