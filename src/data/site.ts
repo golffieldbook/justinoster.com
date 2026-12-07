@@ -216,7 +216,7 @@ export const siteConfig = {
   experience: [
     {
       role: 'Founder & Editor',
-      organization: 'Golf Field Book & Field Notes',
+      organization: 'Golf Field Book',
       period: 'Present',
       location: 'Remote',
       summary:
