@@ -29,8 +29,8 @@ export const siteConfig = {
   description:
     'Portfolio and resume of Justin Oster — Texas A&M Sport Management graduate, Web Project Manager at Impact Group Marketing, former TexAgs editor & producer, and founder of Golf Field Book.',
   eyebrow: 'Golf Media • Sports Media Production • Web Project Management',
-  headline: 'Building digital products, websites, and stories in the golf world.',
-  bio: 'Texas A&M Sport Management graduate and detail-driven Web Project Manager with a background in sports media at TexAgs and multi-project web delivery at Impact Group Marketing — now building Golf Field Book and writing Field Notes.',
+  headline: 'Building interactive stories, websites, and digital media in the golf world.',
+  bio: 'Texas A&M Sport Management graduate and detail-driven Web Project Manager with a background in sports media at TexAgs and multi-project web delivery at Impact Group Marketing — now creating interactive visual journalism, maps, and essays at Golf Field Book.',
   location: 'Santa Fe, NM',
   personalEmail: 'justinoster12@gmail.com',
   gfbEmail: 'justin@golffieldbook.com',
@@ -48,14 +48,32 @@ export const siteConfig = {
   },
 
   golfFieldBook: {
-    tagline: 'Your game. Your crew. Right in your pocket.',
-    appDescription:
-      'A zero-bloat golf web app built for how real golfers play — manage weekly matches, run season-long leagues with automated payouts, and journal swing thoughts, yardages, and practice streaks without app-store friction.',
+    tagline: 'Visual journalism for golf’s deepest rabbit holes.',
+    intro:
+      'Interactive essays, maps, and visual deep dives into golf history, course architecture, and the majors — published independently at golffieldbook.com alongside Field Notes on Substack.',
+    featuredSurvey: {
+      badge: 'Interactive Survey',
+      label: 'Survey #1',
+      title: 'Mapping the Majors',
+      url: 'https://golffieldbook.com/stories/mapping-the-majors',
+      description:
+        'Turning golf history and course architecture into interactive stories you can explore — starting with three interactive maps charting every rotating host venue of the U.S. Open (53 sites), The Open Championship (14 sites), and the PGA Championship (75 sites).',
+      highlights: [
+        'Clickable venue pins with founding years, architects of record, host counts & yardages',
+        'Interactive filters (Private, Public, 5+ Time Hosts) and regional zoom presets',
+        'A living digital archive of measurements, maps, and curious footnotes from across golf',
+      ],
+    },
     substackDescription:
-      'A weekly golf digest written for both casual fans and dedicated golf sickos — blending golf history, course culture, gear notes, and behind-the-scenes product updates.',
+      'Companion dispatches exploring course architecture, pro golf, logo design, history, and equipment — plus behind-the-scenes notes on building interactive golf stories.',
     featuredPosts: [
       {
-        title: 'The Darrell Survey, Field Books, and Tracking the Game',
+        title: 'A refreshing new idea.',
+        issue: 'Field Notes #3',
+        url: 'https://golffieldbook.substack.com/p/golf-field-book-field-notes-3-a-refreshing',
+      },
+      {
+        title: 'The Darrell Survey, Field Books, and the Origin of Golf Data',
         issue: 'Field Notes #2',
         url: 'https://golffieldbook.substack.com/p/the-darrell-survey-field-books-and',
       },
@@ -65,8 +83,8 @@ export const siteConfig = {
         url: 'https://golffieldbook.substack.com/p/what-is-golf-field-book',
       },
       {
-        title: 'Introducing Field Notes',
-        issue: 'Introduction',
+        title: 'A Digest for Golf Casuals & Sickos',
+        issue: 'Field Notes #0',
         url: 'https://golffieldbook.substack.com/p/coming-soon',
       },
     ],
@@ -202,11 +220,11 @@ export const siteConfig = {
       period: 'Present',
       location: 'Remote',
       summary:
-        'Built and launched a modern golf web application for weekly matches, leagues, and game journaling alongside a weekly Substack golf publication.',
+        'Creating an independent digital archive of interactive golf essays, cartographic surveys, and Substack dispatches exploring golf history, course architecture, and the majors.',
       highlights: [
-        'Own product strategy, UX direction, brand identity, and ongoing feature development.',
-        'Write and publish Field Notes weekly on Substack covering golf history, culture, and product updates.',
-        'Manage social presence, reader growth, and golf-industry partnerships.',
+        'Design and build interactive visual journalism pieces — including Survey #1: Mapping the Majors, charting 140+ major championship host venues with interactive map filters.',
+        'Write and publish Field Notes on Substack covering course architecture, golf lore, logo design, and equipment history.',
+        'Lead editorial direction, visual identity, web development, and partnerships across the golf media landscape.',
       ],
       url: 'https://golffieldbook.com',
     },
@@ -260,11 +278,12 @@ export const siteConfig = {
   },
 
   capabilities: [
+    'Interactive Storytelling',
+    'Golf Media & Editorial',
     'Web Project Management',
     'WordPress • Shopify • DNN',
     'SEO & Analytics',
     'Hosting, DNS & Domains',
-    'Golf Media & Editorial',
     'Sports Photography',
     'Podcast & Radio Production',
     'HTML & CSS',
